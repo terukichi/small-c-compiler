@@ -1,6 +1,6 @@
 #ifndef GETSOURCE_H
 #define GETSOURCE_H
 
-char* getSource(int, char*);
+char* getSource(char*);
 
 #endif
