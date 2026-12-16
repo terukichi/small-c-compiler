@@ -28,6 +28,7 @@ typedef enum token
     MINUS,                      /* - */
     ASTERISK,                   /* * */
     SLASH,                      /* / */
+    BACKSLASH,                  /* \ */
     PARENTHESES_BEGIN,          /* ( */
     PARENTHESES_END,            /* ) */
     CURLY_BRACKETS_BEGIN,       /* { */
@@ -37,7 +38,10 @@ typedef enum token
     PERIOD,                     /* . */
     COMMA,                      /* , */
     NOT,                        /* ! */
-    UNDERSCORE                  /* _ */
+    UNDERSCORE,                 /* _ */
+    HASH,                       /* # */
+    QUOTATION,                  /* ' */
+    DOUBLE_QUOTATION,           /* " */
   } Token;
 
 #endif
