@@ -9,6 +9,8 @@
 int* lexicalAnalysis(char* str, VariableQueue** variableLiteral, IntegerQueue** integerLiteral)
 {
   int cnt = 0;
+  int n;
+  TempStr tempv;
   TempInt tempi;
   int* ans = (int*)calloc(MAXSIZE, sizeof(int));
 
@@ -100,8 +102,100 @@ int* lexicalAnalysis(char* str, VariableQueue** variableLiteral, IntegerQueue** 
           ans[cnt] = DOUBLE_QUOTATION;
           cnt++;
           break;
+        case '>':
+          ans[cnt] = GREATER_THAN;
+          cnt++;
+          break;
+        case '<':
+          ans[cnt] = LESS_THAN;
+          cnt++;
+          break;
         }
-      if (inRange(str[i], '0', '9'))
+      if ((n = isReservedWord("void", str, i)))
+        {
+          ans[cnt] = VOID;
+          i = n;
+          cnt++;
+        }
+      else if ((n = isReservedWord("int", str, i)))
+        {
+          ans[cnt] = INTEGER;
+          i = n;
+          cnt++;
+        }
+      else if ((n = isReservedWord("float", str, i)))
+        {
+          ans[cnt] = FLOAT;
+          i = n;
+          cnt++;
+        }
+      else if ((n = isReservedWord("double", str, i)))
+        {
+          ans[cnt] = DOUBLE;
+          i = n;
+          cnt++;
+        }
+      else if ((n = isReservedWord("bool", str, i)))
+        {
+          ans[cnt] = BOOL;
+          i = n;
+          cnt++;
+        }
+      else if ((n = isReservedWord("char", str, i)))
+        {
+          ans[cnt] = CHARACTER;
+          i = n;
+          cnt++;
+        }
+      else if ((n = isReservedWord("if", str, i)))
+        {
+          ans[cnt] = IF;
+          i = n;
+          cnt++;
+        }
+      else if ((n = isReservedWord("else", str, i)))
+        {
+          ans[cnt] = ELSE;
+          i = n;
+          cnt++;
+        }
+      else if ((n = isReservedWord("for", str, i)))
+        {
+          ans[cnt] = FOR;
+          i = n;
+          cnt++;
+        }
+      else if ((n = isReservedWord("while", str, i)))
+        {
+          ans[cnt] = WHILE;
+          i = n;
+          cnt++;
+        }
+      else if ((n = isReservedWord("do", str, i)))
+        {
+          ans[cnt] = DO;
+          i = n;
+          cnt++;
+        }
+      else if ((n = isReservedWord("break", str, i)))
+        {
+          ans[cnt] = BREAK;
+          i = n;
+          cnt++;
+        }
+      else if ((n = isReservedWord("switch", str, i)))
+        {
+          ans[cnt] = SWITCH;
+          i = n;
+          cnt++;
+        }
+      else if ((n = isReservedWord("case", str, i)))
+        {
+          ans[cnt] = CASE;
+          i = n;
+          cnt++;
+        }
+      else if (inRange(str[i], '0', '9'))
         {
           tempi = getInteger(str, i);
           i = tempi.i;
@@ -109,9 +203,9 @@ int* lexicalAnalysis(char* str, VariableQueue** variableLiteral, IntegerQueue** 
           ans[cnt] = INTEGER_LITERAL;
           cnt++;
         }
-      if (inRange(str[i], 'a', 'z') || inRange(str[i], 'A', 'Z') || str[i] == '_')
+      else if (inRange(str[i], 'a', 'z') || inRange(str[i], 'A', 'Z') || str[i] == '_')
         {
-          TempStr tempv = getString(str, i);
+          tempv = getString(str, i);
           i = tempv.i;
           pushVariableQueue(tempv.str, variableLiteral);
           ans[cnt] = VARIABLE_LITERAL;
@@ -120,6 +214,31 @@ int* lexicalAnalysis(char* str, VariableQueue** variableLiteral, IntegerQueue** 
     }
 
   return ans;
+}
+
+int isReservedWord(char* reserved, char* str, int i)
+{
+  int length = strlen(reserved);
+  char tmp[64];
+
+  int j = 0;
+  while (j < length && i < MAXSIZE)
+    {
+      tmp[j] = str[i];
+      j++;
+      i++;
+    }
+  tmp[j] = '\0';
+
+  if (strcmp(tmp, reserved) == 0)
+    {
+      if (i >= MAXSIZE) return length;
+      if (str[i] == ' ') return --i;
+      if (str[i] == '(') return --i;
+      if (str[i] == '{') return --i;
+    }
+
+  return 0;
 }
 
 bool inRange(char c, char s, char e)

@@ -17,6 +17,8 @@ typedef struct tempStr
 
 int* lexicalAnalysis(char *, VariableQueue **, IntegerQueue **);
 
+int isReservedWord(char *, char *, int);
+
 bool inRange(char, char, char);
 TempStr getString(char *, int);
 TempInt getInteger(char *, int);
