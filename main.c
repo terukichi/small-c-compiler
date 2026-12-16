@@ -1,41 +1,34 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "token.h"
-#include "lexicalAnalysis.h"
+#include "src/token.h"
+#include "src/getSource.h"
+#include "src/lexicalAnalysis.h"
 
-#define MAXSIZE 1024
+#define MAXSIZE 131072
 
 int main(int argc, char *argv[])
 {
-  if (argc <= 1) exit(EXIT_SUCCESS);
-
-  FILE *fp;
-  char *filenam = argv[1];
-  char buf[MAXSIZE];
-  char c;
-  int i;
-
-  fp = fopen(filenam, "r");
-  if (fp == NULL)
+  if (argc <= 1)
     {
-      perror("File open error.");
-      exit(EXIT_FAILURE);
+      perror("No input files.");
+      exit(EXIT_SUCCESS);
     }
 
-  i = 0;
-  while ((c = fgetc(fp)) != EOF)
-    {
-      buf[i] = c;
-      i++;
-    }
-  buf[i] = '\0';
+  char *filename = argv[1];
 
-  fclose(fp);
-
+  char* buf = getSource(MAXSIZE, filename);
   /* printf("%s\n", buf); */
 
+  int* tokenlist = lexicalAnalysis(MAXSIZE, buf);
+  free(buf);
 
-  int* tokenlist = lexical_analysis(MAXSIZE, buf);
+  int i = 0;
+  while (tokenlist[i] != -1)
+    {
+      printf("%d ", tokenlist[i]);
+      i++;
+    }
+  printf("\n");
 
 
   free(tokenlist);
