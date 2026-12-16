@@ -3,6 +3,8 @@
 
 typedef enum token
   {
+    VARIABLE_LITERAL,           /* variable literal */
+    INTEGER_LITERAL,            /* integer literal */
     VARIABLE,                   /* variable */
     VOID,                       /* void */
     INTEGER,                    /* integer */
@@ -38,7 +40,6 @@ typedef enum token
     PERIOD,                     /* . */
     COMMA,                      /* , */
     NOT,                        /* ! */
-    UNDERSCORE,                 /* _ */
     HASH,                       /* # */
     QUOTATION,                  /* ' */
     DOUBLE_QUOTATION,           /* " */

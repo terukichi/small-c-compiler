@@ -1,13 +1,19 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include "../main.h"
 #include "getSource.h"
 
-char* getSource(int size, char* filename)
+char* getSource(char* filename)
 {
   FILE *fp;
   char c;
   int i;
-  char* ans = (char*)calloc(size, sizeof(char));
+  char* ans = (char*)calloc(MAXSIZE, sizeof(char));
+
+  for (int j=0;j<MAXSIZE;j++)
+    {
+      ans[j] = ' ';
+    }
 
   fp = fopen(filename, "r");
   if (fp == NULL)
@@ -22,7 +28,6 @@ char* getSource(int size, char* filename)
       ans[i] = c;
       i++;
     }
-  ans[i] = '\0';
 
   fclose(fp);
 

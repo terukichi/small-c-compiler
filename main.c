@@ -1,10 +1,9 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include "main.h"
 #include "src/token.h"
 #include "src/getSource.h"
 #include "src/lexicalAnalysis.h"
-
-#define MAXSIZE 131072
 
 int main(int argc, char *argv[])
 {
@@ -16,22 +15,29 @@ int main(int argc, char *argv[])
 
   char *filename = argv[1];
 
-  char* buf = getSource(MAXSIZE, filename);
+  char* buf = getSource(filename);
   /* printf("%s\n", buf); */
 
-  int* tokenlist = lexicalAnalysis(MAXSIZE, buf);
+  IntegerQueue* integerLiteral = NULL;
+  VariableQueue* variableLiteral = NULL;
+
+  int* tokenId = lexicalAnalysis(buf, &variableLiteral, &integerLiteral);
   free(buf);
 
   int i = 0;
-  while (tokenlist[i] != -1)
+  while (tokenId[i] != -1)
     {
-      printf("%d ", tokenlist[i]);
+      printf("%d ", tokenId[i]);
       i++;
     }
   printf("\n");
 
+  printVariableQueue(variableLiteral);
+  printIntegerQueue(integerLiteral);
 
-  free(tokenlist);
+  free(tokenId);
+  deleteVariableQueue(&variableLiteral);
+  deleteIntegerQueue(&integerLiteral);
 
   return 0;
 }
