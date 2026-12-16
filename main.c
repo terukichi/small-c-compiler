@@ -24,16 +24,16 @@ int main(int argc, char *argv[])
   int* tokenId = lexicalAnalysis(buf, &variableLiteral, &integerLiteral);
   free(buf);
 
-  /* int i = 0; */
-  /* while (tokenId[i] != -1) */
-  /*   { */
-  /*     printf("%d ", tokenId[i]); */
-  /*     i++; */
-  /*   } */
-  /* printf("\n"); */
+  int i = 0;
+  while (tokenId[i] != -1)
+    {
+      printf("%d ", tokenId[i]);
+      i++;
+    }
+  printf("\n");
 
-  /* printVariableQueue(variableLiteral); */
-  /* printIntegerQueue(integerLiteral); */
+  printVariableQueue(variableLiteral);
+  printIntegerQueue(integerLiteral);
 
   free(tokenId);
   deleteVariableQueue(&variableLiteral);

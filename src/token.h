@@ -12,9 +12,6 @@ typedef enum token
     DOUBLE,                     /* double */
     BOOL,                       /* bool */
     CHARACTER,                  /* character */
-    STRING,                     /* string */
-    ARRAY,                      /* array */
-    FUNCTION,                   /* function */
     IF,                         /* if */
     ELSE,                       /* else */
     FOR,                        /* for */
@@ -43,6 +40,8 @@ typedef enum token
     HASH,                       /* # */
     QUOTATION,                  /* ' */
     DOUBLE_QUOTATION,           /* " */
+    GREATER_THAN,               /* > */
+    LESS_THAN,                  /* < */
   } Token;
 
 #endif
