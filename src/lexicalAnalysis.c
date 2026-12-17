@@ -2,16 +2,16 @@
 
 #include <stdlib.h>
 #include <string.h>
-#include "main.h"
 #include "lexicalAnalysis.h"
 
 TokenQueue* tokenId = NULL;
 
-void lexicalAnalysis(char* str, StringQueue** variableLiteral, IntegerQueue** integerLiteral)
+void lexicalAnalysis(char* str, VariableQueue** variableLiteral, StringQueue** stringLiteral, IntegerQueue** integerLiteral)
 {
   int n;
-  TempStr tempv;
-  TempInt tempi;
+  TempVariable tempv;
+  TempString temps;
+  TempInteger tempi;
 
   for (int i = 0; i < MAXSIZE; i++)
     {
@@ -80,10 +80,13 @@ void lexicalAnalysis(char* str, StringQueue** variableLiteral, IntegerQueue** in
           pushTokenQueue(LESS_THAN, &tokenId);
           break;
         case '\'':
-          pushTokenQueue(QUOTATION, &tokenId);
+          pushTokenQueue(CHARACTER, &tokenId);
           break;
         case '\"':
-          pushTokenQueue(DOUBLE_QUOTATION, &tokenId);
+          temps = getString(str, i);
+          i = temps.i;
+          pushStringQueue(temps.str, stringLiteral);
+          pushTokenQueue(STRING, &tokenId);
           break;
         }
       if ((n = isReservedWord("include", str, i)))
@@ -225,9 +228,9 @@ void lexicalAnalysis(char* str, StringQueue** variableLiteral, IntegerQueue** in
         }
       else if (inRange(str[i], 'a', 'z') || inRange(str[i], 'A', 'Z') || str[i] == '_')
         {
-          tempv = getString(str, i);
+          tempv = getVariable(str, i);
           i = tempv.i;
-          pushStringQueue(tempv.str, variableLiteral);
+          pushVariableQueue(tempv.str, variableLiteral);
           pushTokenQueue(VARIABLE_LITERAL, &tokenId);
         }
     }
@@ -271,9 +274,9 @@ bool inRange(char c, char s, char e)
   return false;
 }
 
-TempStr getString(char* str, int i)
+TempVariable getVariable(char* str, int i)
 {
-  TempStr ans;
+  TempVariable ans;
 
   for (int j=0;j<64;j++)
     {
@@ -293,9 +296,30 @@ TempStr getString(char* str, int i)
   return ans;
 }
 
-TempInt getInteger(char* str, int i)
+TempString getString(char* str, int i)
 {
-  TempInt ans;
+  TempString ans;
+
+  for (int j=0;j<MAXSIZE;j++)
+    {
+      ans.str[j]='\0';
+    }
+  i++;
+  int j = 0;
+  while (i < MAXSIZE && j < MAXSIZE && str[i] != '\0' && str[i] != '\"')
+    {
+      ans.str[j] = str[i];
+      j++;
+      i++;
+    }
+
+  ans.i = i;
+  return ans;
+}
+
+TempInteger getInteger(char* str, int i)
+{
+  TempInteger ans;
   int value = 0;
   while (i < MAXSIZE && (str[i] >= '0' && str[i] <='9'))
     {
@@ -333,6 +357,7 @@ void pushTokenQueue(Token id , TokenQueue** head)
 
 void printTokenQueue(TokenQueue* queue)
 {
+  printf("--- token ------\n");
   while (queue != NULL)
     {
       printf("%d ", queue->id);
@@ -346,6 +371,49 @@ void deleteTokenQueue(TokenQueue** queue)
   while (*queue != NULL)
     {
       TokenQueue* tmp = *queue;
+      *queue = (*queue)->next;
+      free(tmp);
+    }
+}
+
+
+VariableQueue* createVariableQueue(char* str)
+{
+  VariableQueue* queue=(VariableQueue*)calloc(1, sizeof(VariableQueue));
+  if (queue == NULL) return NULL;
+  strcpy(queue->str, str);
+  queue->next = NULL;
+  return queue;
+}
+
+void pushVariableQueue(char* str , VariableQueue** head)
+{
+  VariableQueue* queue = createVariableQueue(str);
+  if (*head == NULL) {
+    *head = queue;
+  } else
+    {
+      VariableQueue* crnt = *head;
+      while (crnt->next != NULL) crnt = crnt->next;
+      crnt->next = queue;
+    }
+}
+
+void printVariableQueue(VariableQueue* queue)
+{
+  printf("--- variable ---\n");
+  while (queue != NULL)
+    {
+      printf("%s\n", queue->str);
+      queue = queue->next;
+    }
+}
+
+void deleteVariableQueue(VariableQueue** queue)
+{
+  while (*queue != NULL)
+    {
+      VariableQueue* tmp = *queue;
       *queue = (*queue)->next;
       free(tmp);
     }
@@ -376,6 +444,7 @@ void pushStringQueue(char* str , StringQueue** head)
 
 void printStringQueue(StringQueue* queue)
 {
+  printf("--- string -----\n");
   while (queue != NULL)
     {
       printf("%s\n", queue->str);
@@ -418,6 +487,7 @@ void pushIntegerQueue(int data, IntegerQueue** head)
 
 void printIntegerQueue(IntegerQueue* queue)
 {
+  printf("--- integer ----\n");
   while (queue != NULL)
     {
       printf("%d\n", queue->data);

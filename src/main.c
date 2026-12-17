@@ -19,19 +19,26 @@ int main(int argc, char *argv[])
   char* buf = getSource(filename);
   /* printf("%s\n", buf); */
 
+  VariableQueue* variableLiteral = NULL;
+  StringQueue* stringLiteral = NULL;
   IntegerQueue* integerLiteral = NULL;
-  StringQueue* variableLiteral = NULL;
 
-  lexicalAnalysis(buf, &variableLiteral, &integerLiteral);
+  lexicalAnalysis(buf, &variableLiteral, &stringLiteral, &integerLiteral);
   free(buf);
 
   printTokenQueue(tokenId);
 
-  printStringQueue(variableLiteral);
+  printVariableQueue(variableLiteral);
+  printStringQueue(stringLiteral);
   printIntegerQueue(integerLiteral);
 
+
+  syntaxAnalysis();
+
+
   deleteTokenQueue(&tokenId);
-  deleteStringQueue(&variableLiteral);
+  deleteVariableQueue(&variableLiteral);
+  deleteStringQueue(&stringLiteral);
   deleteIntegerQueue(&integerLiteral);
 
   return 0;
