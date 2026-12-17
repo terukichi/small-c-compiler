@@ -2,6 +2,7 @@
 #define LEXICALANALYSIS_H
 
 #include <stdbool.h>
+#include "token.h"
 
 typedef struct tempInt
 {
@@ -15,7 +16,7 @@ typedef struct tempStr
   char str[64];
 } TempStr;
 
-int* lexicalAnalysis(char *, VariableQueue **, IntegerQueue **);
+void lexicalAnalysis(char *, StringQueue **, IntegerQueue **);
 
 int isReservedWord(char *, char *, int);
 
@@ -23,10 +24,15 @@ bool inRange(char, char, char);
 TempStr getString(char *, int);
 TempInt getInteger(char *, int);
 
-VariableQueue* createVariableQueue(char*);
-void pushVariableQueue(char*, VariableQueue **);
-void printVariableQueue(VariableQueue *);
-void deleteVariableQueue(VariableQueue **);
+TokenQueue* createTokenQueue(Token);
+void pushTokenQueue(Token, TokenQueue **);
+void printTokenQueue(TokenQueue *);
+void deleteTokenQueue(TokenQueue **);
+
+StringQueue* createStringQueue(char*);
+void pushStringQueue(char*, StringQueue **);
+void printStringQueue(StringQueue *);
+void deleteStringQueue(StringQueue **);
 
 IntegerQueue* createIntegerQueue(int);
 void pushIntegerQueue(int, IntegerQueue **);
