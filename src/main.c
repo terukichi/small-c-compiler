@@ -20,24 +20,18 @@ int main(int argc, char *argv[])
   /* printf("%s\n", buf); */
 
   IntegerQueue* integerLiteral = NULL;
-  VariableQueue* variableLiteral = NULL;
+  StringQueue* variableLiteral = NULL;
 
-  int* tokenId = lexicalAnalysis(buf, &variableLiteral, &integerLiteral);
+  lexicalAnalysis(buf, &variableLiteral, &integerLiteral);
   free(buf);
 
-  int i = 0;
-  while (tokenId[i] != -1)
-    {
-      printf("%d ", tokenId[i]);
-      i++;
-    }
-  printf("\n");
+  printTokenQueue(tokenId);
 
-  printVariableQueue(variableLiteral);
+  printStringQueue(variableLiteral);
   printIntegerQueue(integerLiteral);
 
-  free(tokenId);
-  deleteVariableQueue(&variableLiteral);
+  deleteTokenQueue(&tokenId);
+  deleteStringQueue(&variableLiteral);
   deleteIntegerQueue(&integerLiteral);
 
   return 0;
