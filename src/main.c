@@ -1,9 +1,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "main.h"
-#include "src/token.h"
-#include "src/getSource.h"
-#include "src/lexicalAnalysis.h"
+#include "token.h"
+#include "getSource.h"
+#include "lexicalAnalysis.h"
+#include "syntaxAnalysis.h"
 
 int main(int argc, char *argv[])
 {

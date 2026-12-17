@@ -1,8 +1,16 @@
-CSOURCES=main.c src/getSource.c src/lexicalAnalysis.c
+CSOURCES=src/main.c \
+		src/getSource.c \
+		src/lexicalAnalysis.c \
+		src/syntaxAnalysis.c
+
 OBJS=$(CSOURCES:.c=.o)
+
 CC=gcc
+
 CFLAGS=-Wall -Wextra
+
 TARGET=compile
+
 
 all: $(TARGET)
 
@@ -15,4 +23,4 @@ check-syntax:
 	$(CC) $(CFLAGS) -pedantic -fsyntax-only $(CSOURCES)
 
 clean:
-	rm $(TARGET) *.o
+	rm $(TARGET) src/*.o
