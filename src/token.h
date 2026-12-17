@@ -5,6 +5,11 @@ typedef enum token
   {
     VARIABLE_LITERAL,           /* variable literal */
     INTEGER_LITERAL,            /* integer literal */
+    INCLUDE,                    /* include */
+    DEFINE,                     /* define */
+    IFDEF,                      /* ifdef */
+    IFNDEF,                     /* ifndef */
+    ENDIF,                      /* endif */
     VARIABLE,                   /* variable */
     VOID,                       /* void */
     INTEGER,                    /* integer */
@@ -20,6 +25,8 @@ typedef enum token
     BREAK,                      /* break */
     SWITCH,                     /* switch */
     CASE,                       /* case */
+    NIL,                        /* NULL */
+    FREE,                       /* free */
     SEMICOLON,                  /* ; */
     COLON,                      /* : */
     EQUAL,                      /* = */
