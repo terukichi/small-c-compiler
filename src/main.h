@@ -10,17 +10,23 @@ typedef struct tokenQueue
   struct tokenQueue *next;
 } TokenQueue;
 
+typedef struct variableQueue
+{
+  char str[64];
+  struct variableQueue *next;
+} VariableQueue;
+
+typedef struct stringQueue
+{
+  char str[MAXSIZE];
+  struct stringQueue *next;
+} StringQueue;
+
 typedef struct integerQueue
 {
   int data;
   struct integerQueue *next;
 } IntegerQueue;
-
-typedef struct stringQueue
-{
-  char str[64];
-  struct stringQueue *next;
-} StringQueue;
 
 extern TokenQueue* tokenId;
 
