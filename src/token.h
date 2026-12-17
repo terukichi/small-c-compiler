@@ -17,6 +17,7 @@ typedef enum token
     DOUBLE,                     /* double */
     BOOL,                       /* bool */
     CHARACTER,                  /* character */
+    RETURN,                     /* return */
     IF,                         /* if */
     ELSE,                       /* else */
     FOR,                        /* for */
@@ -27,6 +28,10 @@ typedef enum token
     CASE,                       /* case */
     NIL,                        /* NULL */
     FREE,                       /* free */
+    SUCCESS,                    /* EXIT_SUCCESS */
+    FAILURE,                    /* EXIT_FAILURE */
+    TRUE,                       /* true */
+    FALSE,                      /* false */
     SEMICOLON,                  /* ; */
     COLON,                      /* : */
     EQUAL,                      /* = */
@@ -45,10 +50,10 @@ typedef enum token
     COMMA,                      /* , */
     NOT,                        /* ! */
     HASH,                       /* # */
-    QUOTATION,                  /* ' */
-    DOUBLE_QUOTATION,           /* " */
     GREATER_THAN,               /* > */
     LESS_THAN,                  /* < */
+    QUOTATION,                  /* ' */
+    DOUBLE_QUOTATION,           /* " */
   } Token;
 
 #endif

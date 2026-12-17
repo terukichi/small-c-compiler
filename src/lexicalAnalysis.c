@@ -2,7 +2,7 @@
 
 #include <stdlib.h>
 #include <string.h>
-#include "../main.h"
+#include "main.h"
 #include "token.h"
 #include "lexicalAnalysis.h"
 
@@ -94,20 +94,20 @@ int* lexicalAnalysis(char* str, VariableQueue** variableLiteral, IntegerQueue** 
           ans[cnt] = HASH;
           cnt++;
           break;
-        case '\'':
-          ans[cnt] = QUOTATION;
-          cnt++;
-          break;
-        case '\"':
-          ans[cnt] = DOUBLE_QUOTATION;
-          cnt++;
-          break;
         case '>':
           ans[cnt] = GREATER_THAN;
           cnt++;
           break;
         case '<':
           ans[cnt] = LESS_THAN;
+          cnt++;
+          break;
+        case '\'':
+          ans[cnt] = QUOTATION;
+          cnt++;
+          break;
+        case '\"':
+          ans[cnt] = DOUBLE_QUOTATION;
           cnt++;
           break;
         }
@@ -177,6 +177,12 @@ int* lexicalAnalysis(char* str, VariableQueue** variableLiteral, IntegerQueue** 
           i = n;
           cnt++;
         }
+      else if ((n = isReservedWord("return", str, i)))
+        {
+          ans[cnt] = RETURN;
+          i = n;
+          cnt++;
+        }
       else if ((n = isReservedWord("if", str, i)))
         {
           ans[cnt] = IF;
@@ -237,6 +243,30 @@ int* lexicalAnalysis(char* str, VariableQueue** variableLiteral, IntegerQueue** 
           i = n;
           cnt++;
         }
+      else if ((n = isReservedWord("EXIT_SUCCESS", str, i)))
+        {
+          ans[cnt] = SUCCESS;
+          i = n;
+          cnt++;
+        }
+      else if ((n = isReservedWord("EXIT_FAILURE", str, i)))
+        {
+          ans[cnt] = FAILURE;
+          i = n;
+          cnt++;
+        }
+      else if ((n = isReservedWord("true", str, i)))
+        {
+          ans[cnt] = TRUE;
+          i = n;
+          cnt++;
+        }
+      else if ((n = isReservedWord("false", str, i)))
+        {
+          ans[cnt] = FALSE;
+          i = n;
+          cnt++;
+        }
       else if (inRange(str[i], '0', '9'))
         {
           tempi = getInteger(str, i);
@@ -277,11 +307,14 @@ int isReservedWord(char* reserved, char* str, int i)
     {
       if (i >= MAXSIZE) return length;
       if (str[i] == ' ') return --i;
+      if (str[i] == '*') return --i;
+      if (str[i] == ';') return --i;
       if (str[i] == '(') return --i;
       if (str[i] == '{') return --i;
+      if (str[i] == '[') return --i;
+      if (str[i] == ')') return --i;
+      if (str[i] == '}') return --i;
       if (str[pre] == '#') return --i;
-      if (str[pre] == '(' && str[i] == ')') return --i;
-      if (str[pre] == '{' && str[i] == '}') return --i;
     }
 
   return 0;
