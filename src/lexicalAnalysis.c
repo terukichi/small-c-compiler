@@ -111,7 +111,37 @@ int* lexicalAnalysis(char* str, VariableQueue** variableLiteral, IntegerQueue** 
           cnt++;
           break;
         }
-      if ((n = isReservedWord("void", str, i)))
+      if ((n = isReservedWord("include", str, i)))
+        {
+          ans[--cnt] = INCLUDE;
+          i = n;
+          cnt++;
+        }
+      else if ((n = isReservedWord("define", str, i)))
+        {
+          ans[--cnt] = DEFINE;
+          i = n;
+          cnt++;
+        }
+      else if ((n = isReservedWord("ifdef", str, i)))
+        {
+          ans[--cnt] = IFDEF;
+          i = n;
+          cnt++;
+        }
+      else if ((n = isReservedWord("ifndef", str, i)))
+        {
+          ans[--cnt] = IFNDEF;
+          i = n;
+          cnt++;
+        }
+      else if ((n = isReservedWord("endif", str, i)))
+        {
+          ans[--cnt] = ENDIF;
+          i = n;
+          cnt++;
+        }
+      else if ((n = isReservedWord("void", str, i)))
         {
           ans[cnt] = VOID;
           i = n;
@@ -195,6 +225,18 @@ int* lexicalAnalysis(char* str, VariableQueue** variableLiteral, IntegerQueue** 
           i = n;
           cnt++;
         }
+      else if ((n = isReservedWord("NULL", str, i)))
+        {
+          ans[cnt] = NIL;
+          i = n;
+          cnt++;
+        }
+      else if ((n = isReservedWord("free", str, i)))
+        {
+          ans[cnt] = FREE;
+          i = n;
+          cnt++;
+        }
       else if (inRange(str[i], '0', '9'))
         {
           tempi = getInteger(str, i);
@@ -219,6 +261,7 @@ int* lexicalAnalysis(char* str, VariableQueue** variableLiteral, IntegerQueue** 
 int isReservedWord(char* reserved, char* str, int i)
 {
   int length = strlen(reserved);
+  int pre = i - 1;
   char tmp[64];
 
   int j = 0;
@@ -236,6 +279,9 @@ int isReservedWord(char* reserved, char* str, int i)
       if (str[i] == ' ') return --i;
       if (str[i] == '(') return --i;
       if (str[i] == '{') return --i;
+      if (str[pre] == '#') return --i;
+      if (str[pre] == '(' && str[i] == ')') return --i;
+      if (str[pre] == '{' && str[i] == '}') return --i;
     }
 
   return 0;
