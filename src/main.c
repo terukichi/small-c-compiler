@@ -6,12 +6,6 @@
 #include "lexicalAnalysis.h"
 #include "syntaxAnalysis.h"
 
-TokenQueue* tokenId = NULL;
-VariableQueue* variableLiteral = NULL;
-CharQueue* charLiteral = NULL;
-StringQueue* stringLiteral = NULL;
-IntegerQueue* integerLiteral = NULL;
-
 int main(int argc, char *argv[])
 {
   if (argc <= 1)
@@ -25,24 +19,25 @@ int main(int argc, char *argv[])
   char* buf = getSource(filename);
   /* printf("%s\n", buf); */
 
-  lexicalAnalysis(buf);
+  IntegerQueue* integerLiteral = NULL;
+  VariableQueue* variableLiteral = NULL;
+
+  int* tokenId = lexicalAnalysis(buf, &variableLiteral, &integerLiteral);
   free(buf);
 
-  printTokenQueue();
+  int i = 0;
+  while (tokenId[i] != -1)
+    {
+      printf("%d ", tokenId[i]);
+      i++;
+    }
+  printf("\n");
 
   printVariableQueue(variableLiteral);
-  printCharQueue(charLiteral);
-  printStringQueue(stringLiteral);
   printIntegerQueue(integerLiteral);
 
-
-  syntaxAnalysis();
-  printTokenQueue();
-
-  deleteTokenQueue();
+  free(tokenId);
   deleteVariableQueue(&variableLiteral);
-  deleteCharQueue(&charLiteral);
-  deleteStringQueue(&stringLiteral);
   deleteIntegerQueue(&integerLiteral);
 
   return 0;
