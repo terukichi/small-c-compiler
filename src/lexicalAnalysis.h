@@ -11,6 +11,12 @@ typedef struct tempVariable
   char str[64];
 } TempVariable;
 
+typedef struct tempChar
+{
+  int i;
+  char str[8];
+} TempChar;
+
 typedef struct tempString
 {
   int i;
@@ -24,12 +30,13 @@ typedef struct tempInteger
 } TempInteger;
 
 
-void lexicalAnalysis(char *, VariableQueue **, StringQueue **, IntegerQueue **);
+void lexicalAnalysis(char *, VariableQueue **, CharQueue **, StringQueue **, IntegerQueue **);
 
 int isReservedWord(char *, char *, int);
 
 bool inRange(char, char, char);
 TempVariable getVariable(char *, int);
+TempChar getChar(char *, int);
 TempString getString(char *, int);
 TempInteger getInteger(char *, int);
 
@@ -42,6 +49,11 @@ VariableQueue* createVariableQueue(char*);
 void pushVariableQueue(char*, VariableQueue **);
 void printVariableQueue(VariableQueue *);
 void deleteVariableQueue(VariableQueue **);
+
+CharQueue* createCharQueue(char*);
+void pushCharQueue(char*, CharQueue **);
+void printCharQueue(CharQueue *);
+void deleteCharQueue(CharQueue **);
 
 StringQueue* createStringQueue(char*);
 void pushStringQueue(char*, StringQueue **);
