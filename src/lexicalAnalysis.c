@@ -4,12 +4,11 @@
 #include <string.h>
 #include "lexicalAnalysis.h"
 
-TokenQueue* tokenId = NULL;
-
-void lexicalAnalysis(char* str, VariableQueue** variableLiteral, StringQueue** stringLiteral, IntegerQueue** integerLiteral)
+void lexicalAnalysis(char* str, VariableQueue** variableLiteral, CharQueue** charLiteral, StringQueue** stringLiteral, IntegerQueue** integerLiteral)
 {
   int n;
   TempVariable tempv;
+  TempChar tempc;
   TempString temps;
   TempInteger tempi;
 
@@ -81,6 +80,9 @@ void lexicalAnalysis(char* str, VariableQueue** variableLiteral, StringQueue** s
           break;
         case '\'':
           pushTokenQueue(CHARACTER, &tokenId);
+          tempc = getChar(str, i);
+          i = tempc.i;
+          pushCharQueue(tempc.str, charLiteral);
           break;
         case '\"':
           temps = getString(str, i);
@@ -296,6 +298,27 @@ TempVariable getVariable(char* str, int i)
   return ans;
 }
 
+TempChar getChar(char* str, int i)
+{
+  TempChar ans;
+
+  for (int j=0;j<8;j++)
+    {
+      ans.str[j]='\0';
+    }
+  i++;
+  int j = 0;
+  while (i < MAXSIZE && j < 8 && str[i] != '\0' && str[i] != '\'')
+    {
+      ans.str[j] = str[i];
+      j++;
+      i++;
+    }
+
+  ans.i = i;
+  return ans;
+}
+
 TempString getString(char* str, int i)
 {
   TempString ans;
@@ -414,6 +437,49 @@ void deleteVariableQueue(VariableQueue** queue)
   while (*queue != NULL)
     {
       VariableQueue* tmp = *queue;
+      *queue = (*queue)->next;
+      free(tmp);
+    }
+}
+
+
+CharQueue* createCharQueue(char* str)
+{
+  CharQueue* queue=(CharQueue*)calloc(1, sizeof(CharQueue));
+  if (queue == NULL) return NULL;
+  strcpy(queue->str, str);
+  queue->next = NULL;
+  return queue;
+}
+
+void pushCharQueue(char* str , CharQueue** head)
+{
+  CharQueue* queue = createCharQueue(str);
+  if (*head == NULL) {
+    *head = queue;
+  } else
+    {
+      CharQueue* crnt = *head;
+      while (crnt->next != NULL) crnt = crnt->next;
+      crnt->next = queue;
+    }
+}
+
+void printCharQueue(CharQueue* queue)
+{
+  printf("--- char -------\n");
+  while (queue != NULL)
+    {
+      printf("%s\n", queue->str);
+      queue = queue->next;
+    }
+}
+
+void deleteCharQueue(CharQueue** queue)
+{
+  while (*queue != NULL)
+    {
+      CharQueue* tmp = *queue;
       *queue = (*queue)->next;
       free(tmp);
     }
