@@ -7,6 +7,10 @@
 #include "syntaxAnalysis.h"
 
 TokenQueue* tokenId = NULL;
+VariableQueue* variableLiteral = NULL;
+CharQueue* charLiteral = NULL;
+StringQueue* stringLiteral = NULL;
+IntegerQueue* integerLiteral = NULL;
 
 int main(int argc, char *argv[])
 {
@@ -21,15 +25,10 @@ int main(int argc, char *argv[])
   char* buf = getSource(filename);
   /* printf("%s\n", buf); */
 
-  VariableQueue* variableLiteral = NULL;
-  CharQueue* charLiteral = NULL;
-  StringQueue* stringLiteral = NULL;
-  IntegerQueue* integerLiteral = NULL;
-
-  lexicalAnalysis(buf, &variableLiteral, &charLiteral, &stringLiteral, &integerLiteral);
+  lexicalAnalysis(buf);
   free(buf);
 
-  printTokenQueue(tokenId);
+  printTokenQueue();
 
   printVariableQueue(variableLiteral);
   printCharQueue(charLiteral);
@@ -38,9 +37,9 @@ int main(int argc, char *argv[])
 
 
   syntaxAnalysis();
+  printTokenQueue();
 
-
-  deleteTokenQueue(&tokenId);
+  deleteTokenQueue();
   deleteVariableQueue(&variableLiteral);
   deleteCharQueue(&charLiteral);
   deleteStringQueue(&stringLiteral);

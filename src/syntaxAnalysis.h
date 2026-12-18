@@ -7,10 +7,10 @@ void syntaxAnalysis(void);
 void expression(void);
 void term(void);
 
-void popTokenQueue(Token, TokenQueue **);
-void popVariableQueue(char*, VariableQueue **);
-void popCharQueue(char*, CharQueue **);
-void popStringQueue(char*, StringQueue **);
-void popIntegerQueue(int, IntegerQueue **);
+Token popTokenQueue(void);
+char* popVariableQueue(void);
+char* popCharQueue(void);
+char* popStringQueue(void);
+int popIntegerQueue(void);
 
 #endif

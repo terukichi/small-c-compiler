@@ -42,5 +42,9 @@ typedef struct syntaxTree
 } SyntaxTree;
 
 extern TokenQueue* tokenId;
+extern VariableQueue* variableLiteral;
+extern CharQueue* charLiteral;
+extern StringQueue* stringLiteral;
+extern IntegerQueue* integerLiteral;
 
 #endif

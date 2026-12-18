@@ -30,7 +30,7 @@ typedef struct tempInteger
 } TempInteger;
 
 
-void lexicalAnalysis(char *, VariableQueue **, CharQueue **, StringQueue **, IntegerQueue **);
+void lexicalAnalysis(char *);
 
 int isReservedWord(char *, char *, int);
 
@@ -41,9 +41,9 @@ TempString getString(char *, int);
 TempInteger getInteger(char *, int);
 
 TokenQueue* createTokenQueue(Token);
-void pushTokenQueue(Token, TokenQueue **);
-void printTokenQueue(TokenQueue *);
-void deleteTokenQueue(TokenQueue **);
+void pushTokenQueue(Token);
+void printTokenQueue(void);
+void deleteTokenQueue(void);
 
 VariableQueue* createVariableQueue(char*);
 void pushVariableQueue(char*, VariableQueue **);
