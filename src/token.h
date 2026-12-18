@@ -16,7 +16,8 @@ typedef enum token
     FLOAT,                      /* float */
     DOUBLE,                     /* double */
     BOOL,                       /* bool */
-    CHARACTER,                  /* character */
+    CHARACTER,                  /* 'character' */
+    STRING,                     /* "string" */
     RETURN,                     /* return */
     IF,                         /* if */
     ELSE,                       /* else */
@@ -52,8 +53,6 @@ typedef enum token
     HASH,                       /* # */
     GREATER_THAN,               /* > */
     LESS_THAN,                  /* < */
-    QUOTATION,                  /* ' */
-    DOUBLE_QUOTATION,           /* " */
   } Token;
 
 #endif
