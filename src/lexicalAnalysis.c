@@ -4,7 +4,7 @@
 #include <string.h>
 #include "lexicalAnalysis.h"
 
-void lexicalAnalysis(char* str, VariableQueue** variableLiteral, CharQueue** charLiteral, StringQueue** stringLiteral, IntegerQueue** integerLiteral)
+void lexicalAnalysis(char* str)
 {
   int n;
   TempVariable tempv;
@@ -19,221 +19,221 @@ void lexicalAnalysis(char* str, VariableQueue** variableLiteral, CharQueue** cha
         case ' ':
           break;
         case ';':
-          pushTokenQueue(SEMICOLON, &tokenId);
+          pushTokenQueue(SEMICOLON);
           break;
         case ':':
-          pushTokenQueue(COLON, &tokenId);
+          pushTokenQueue(COLON);
           break;
         case '=':
-          pushTokenQueue(EQUAL, &tokenId);
+          pushTokenQueue(EQUAL);
           break;
         case '+':
-          pushTokenQueue(PLUS, &tokenId);
+          pushTokenQueue(PLUS);
           break;
         case '-':
-          pushTokenQueue(MINUS, &tokenId);
+          pushTokenQueue(MINUS);
           break;
         case '*':
-          pushTokenQueue(ASTERISK, &tokenId);
+          pushTokenQueue(ASTERISK);
           break;
         case '/':
-          pushTokenQueue(SLASH, &tokenId);
+          pushTokenQueue(SLASH);
           break;
         case '\\':
-          pushTokenQueue(BACKSLASH, &tokenId);
+          pushTokenQueue(BACKSLASH);
           break;
         case '(':
-          pushTokenQueue(PARENTHESES_BEGIN, &tokenId);
+          pushTokenQueue(PARENTHESES_BEGIN);
           break;
         case ')':
-          pushTokenQueue(PARENTHESES_END, &tokenId);
+          pushTokenQueue(PARENTHESES_END);
           break;
         case '{':
-          pushTokenQueue(CURLY_BRACKETS_BEGIN, &tokenId);
+          pushTokenQueue(CURLY_BRACKETS_BEGIN);
           break;
         case '}':
-          pushTokenQueue(CURLY_BRACKETS_END, &tokenId);
+          pushTokenQueue(CURLY_BRACKETS_END);
           break;
         case '[':
-          pushTokenQueue(BRACKETS_BEGIN, &tokenId);
+          pushTokenQueue(BRACKETS_BEGIN);
           break;
         case ']':
-          pushTokenQueue(BRACKETS_END, &tokenId);
+          pushTokenQueue(BRACKETS_END);
           break;
         case '.':
-          pushTokenQueue(PERIOD, &tokenId);
+          pushTokenQueue(PERIOD);
           break;
         case ',':
-          pushTokenQueue(COMMA, &tokenId);
+          pushTokenQueue(COMMA);
           break;
         case '!':
-          pushTokenQueue(NOT, &tokenId);
+          pushTokenQueue(NOT);
           break;
         case '#':
-          pushTokenQueue(HASH, &tokenId);;
+          pushTokenQueue(HASH);;
           break;
         case '>':
-          pushTokenQueue(GREATER_THAN, &tokenId);
+          pushTokenQueue(GREATER_THAN);
           break;
         case '<':
-          pushTokenQueue(LESS_THAN, &tokenId);
+          pushTokenQueue(LESS_THAN);
           break;
         case '\'':
-          pushTokenQueue(CHARACTER, &tokenId);
+          pushTokenQueue(CHARACTER);
           tempc = getChar(str, i);
           i = tempc.i;
-          pushCharQueue(tempc.str, charLiteral);
+          pushCharQueue(tempc.str, &charLiteral);
           break;
         case '\"':
           temps = getString(str, i);
           i = temps.i;
-          pushStringQueue(temps.str, stringLiteral);
-          pushTokenQueue(STRING, &tokenId);
+          pushStringQueue(temps.str, &stringLiteral);
+          pushTokenQueue(STRING);
           break;
         }
       if ((n = isReservedWord("include", str, i)))
         {
-          pushTokenQueue(INCLUDE, &tokenId);
+          pushTokenQueue(INCLUDE);
           i = n;
         }
       else if ((n = isReservedWord("define", str, i)))
         {
-          pushTokenQueue(DEFINE, &tokenId);
+          pushTokenQueue(DEFINE);
           i = n;
         }
       else if ((n = isReservedWord("ifdef", str, i)))
         {
-          pushTokenQueue(IFDEF, &tokenId);
+          pushTokenQueue(IFDEF);
           i = n;
         }
       else if ((n = isReservedWord("ifndef", str, i)))
         {
-          pushTokenQueue(IFNDEF, &tokenId);
+          pushTokenQueue(IFNDEF);
           i = n;
         }
       else if ((n = isReservedWord("endif", str, i)))
         {
-          pushTokenQueue(ENDIF, &tokenId);
+          pushTokenQueue(ENDIF);
           i = n;
         }
       else if ((n = isReservedWord("void", str, i)))
         {
-          pushTokenQueue(VOID, &tokenId);
+          pushTokenQueue(VOID);
           i = n;
         }
       else if ((n = isReservedWord("int", str, i)))
         {
-          pushTokenQueue(INTEGER, &tokenId);
+          pushTokenQueue(INTEGER);
           i = n;
         }
       else if ((n = isReservedWord("float", str, i)))
         {
-          pushTokenQueue(FLOAT, &tokenId);
+          pushTokenQueue(FLOAT);
           i = n;
         }
       else if ((n = isReservedWord("double", str, i)))
         {
-          pushTokenQueue(DOUBLE, &tokenId);
+          pushTokenQueue(DOUBLE);
           i = n;
         }
       else if ((n = isReservedWord("bool", str, i)))
         {
-          pushTokenQueue(BOOL, &tokenId);
+          pushTokenQueue(BOOL);
           i = n;
         }
       else if ((n = isReservedWord("char", str, i)))
         {
-          pushTokenQueue(CHARACTER, &tokenId);
+          pushTokenQueue(CHARACTER);
           i = n;
         }
       else if ((n = isReservedWord("return", str, i)))
         {
-          pushTokenQueue(RETURN, &tokenId);
+          pushTokenQueue(RETURN);
           i = n;
         }
       else if ((n = isReservedWord("if", str, i)))
         {
-          pushTokenQueue(IF, &tokenId);
+          pushTokenQueue(IF);
           i = n;
         }
       else if ((n = isReservedWord("else", str, i)))
         {
-          pushTokenQueue(ELSE, &tokenId);
+          pushTokenQueue(ELSE);
           i = n;
         }
       else if ((n = isReservedWord("for", str, i)))
         {
-          pushTokenQueue(FOR, &tokenId);
+          pushTokenQueue(FOR);
           i = n;
         }
       else if ((n = isReservedWord("while", str, i)))
         {
-          pushTokenQueue(WHILE, &tokenId);
+          pushTokenQueue(WHILE);
           i = n;
         }
       else if ((n = isReservedWord("do", str, i)))
         {
-          pushTokenQueue(DO, &tokenId);
+          pushTokenQueue(DO);
           i = n;
         }
       else if ((n = isReservedWord("break", str, i)))
         {
-          pushTokenQueue(BREAK, &tokenId);
+          pushTokenQueue(BREAK);
           i = n;
         }
       else if ((n = isReservedWord("switch", str, i)))
         {
-          pushTokenQueue(SWITCH, &tokenId);
+          pushTokenQueue(SWITCH);
           i = n;
         }
       else if ((n = isReservedWord("case", str, i)))
         {
-          pushTokenQueue(CASE, &tokenId);
+          pushTokenQueue(CASE);
           i = n;
         }
       else if ((n = isReservedWord("NULL", str, i)))
         {
-          pushTokenQueue(NIL, &tokenId);
+          pushTokenQueue(NIL);
           i = n;
         }
       else if ((n = isReservedWord("free", str, i)))
         {
-          pushTokenQueue(FREE, &tokenId);
+          pushTokenQueue(FREE);
           i = n;
         }
       else if ((n = isReservedWord("EXIT_SUCCESS", str, i)))
         {
-          pushTokenQueue(SUCCESS, &tokenId);
+          pushTokenQueue(SUCCESS);
           i = n;
         }
       else if ((n = isReservedWord("EXIT_FAILURE", str, i)))
         {
-          pushTokenQueue(FAILURE, &tokenId);
+          pushTokenQueue(FAILURE);
           i = n;
         }
       else if ((n = isReservedWord("true", str, i)))
         {
-          pushTokenQueue(TRUE, &tokenId);
+          pushTokenQueue(TRUE);
           i = n;
         }
       else if ((n = isReservedWord("false", str, i)))
         {
-          pushTokenQueue(FALSE, &tokenId);
+          pushTokenQueue(FALSE);
           i = n;
         }
       else if (inRange(str[i], '0', '9'))
         {
           tempi = getInteger(str, i);
           i = tempi.i;
-          pushIntegerQueue(tempi.num, integerLiteral);
-          pushTokenQueue(INTEGER_LITERAL, &tokenId);
+          pushIntegerQueue(tempi.num, &integerLiteral);
+          pushTokenQueue(INTEGER_LITERAL);
         }
       else if (inRange(str[i], 'a', 'z') || inRange(str[i], 'A', 'Z') || str[i] == '_')
         {
           tempv = getVariable(str, i);
           i = tempv.i;
-          pushVariableQueue(tempv.str, variableLiteral);
-          pushTokenQueue(VARIABLE_LITERAL, &tokenId);
+          pushVariableQueue(tempv.str, &variableLiteral);
+          pushTokenQueue(VARIABLE_LITERAL);
         }
     }
 }
@@ -365,36 +365,37 @@ TokenQueue* createTokenQueue(Token id)
   return queue;
 }
 
-void pushTokenQueue(Token id , TokenQueue** head)
+void pushTokenQueue(Token id)
 {
   TokenQueue* queue = createTokenQueue(id);
-  if (*head == NULL) {
-    *head = queue;
+  if (tokenId == NULL) {
+    tokenId = queue;
   } else
     {
-      TokenQueue* crnt = *head;
+      TokenQueue* crnt = tokenId;
       while (crnt->next != NULL) crnt = crnt->next;
       crnt->next = queue;
     }
 }
 
-void printTokenQueue(TokenQueue* queue)
+void printTokenQueue(void)
 {
   printf("--- token ------\n");
-  while (queue != NULL)
+  TokenQueue* crnt = tokenId;
+  while (crnt != NULL)
     {
-      printf("%d ", queue->id);
-      queue = queue->next;
+      printf("%d ", crnt->id);
+      crnt = crnt->next;
     }
   printf("\n");
 }
 
-void deleteTokenQueue(TokenQueue** queue)
+void deleteTokenQueue(void)
 {
-  while (*queue != NULL)
+  while (tokenId != NULL)
     {
-      TokenQueue* tmp = *queue;
-      *queue = (*queue)->next;
+      TokenQueue* tmp = tokenId;
+      tokenId = tokenId->next;
       free(tmp);
     }
 }
@@ -409,7 +410,7 @@ VariableQueue* createVariableQueue(char* str)
   return queue;
 }
 
-void pushVariableQueue(char* str , VariableQueue** head)
+void pushVariableQueue(char* str, VariableQueue** head)
 {
   VariableQueue* queue = createVariableQueue(str);
   if (*head == NULL) {
@@ -452,7 +453,7 @@ CharQueue* createCharQueue(char* str)
   return queue;
 }
 
-void pushCharQueue(char* str , CharQueue** head)
+void pushCharQueue(char* str, CharQueue** head)
 {
   CharQueue* queue = createCharQueue(str);
   if (*head == NULL) {
@@ -495,7 +496,7 @@ StringQueue* createStringQueue(char* str)
   return queue;
 }
 
-void pushStringQueue(char* str , StringQueue** head)
+void pushStringQueue(char* str, StringQueue** head)
 {
   StringQueue* queue = createStringQueue(str);
   if (*head == NULL) {
