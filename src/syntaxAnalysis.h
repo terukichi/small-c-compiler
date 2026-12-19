@@ -4,6 +4,7 @@
 #include "queue.h"
 
 void syntaxAnalysis(void);
+void syntaxError(void);
 void expression(void);
 void expression_prime(void);
 void term(void);
