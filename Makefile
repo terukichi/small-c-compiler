@@ -1,4 +1,5 @@
 CSOURCES=src/main.c \
+		src/queue.c \
 		src/getSource.c \
 		src/lexicalAnalysis.c \
 		src/syntaxAnalysis.c

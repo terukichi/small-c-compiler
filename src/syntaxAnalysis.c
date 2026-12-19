@@ -1,9 +1,8 @@
 #include <stdio.h>
 
 #include <stdlib.h>
-
-#include "main.h"
 #include "token.h"
+
 #include "syntaxAnalysis.h"
 
 Token id;
@@ -48,29 +47,14 @@ void term(void)                 /* T->E|i */
       if (tokenId == NULL) return;
       nextId = dequeueTokenQueue();
       dequeueIntegerQueue();
-    } else expression();
-}
+    } else
+    {
+        deleteTokenQueue();
+        deleteVariableQueue(&variableLiteral);
+        deleteCharQueue(&charLiteral);
+        deleteStringQueue(&stringLiteral);
+        deleteIntegerQueue(&integerLiteral);
 
-Token dequeueTokenQueue()
-{
-  if (tokenId == NULL) return -1;
-
-  TokenQueue* tmp = tokenId;
-  Token id = tmp->id;
-  tokenId = tokenId->next;
-  free(tmp);
-
-  return id;
-}
-
-int dequeueIntegerQueue()
-{
-  if (integerLiteral == NULL) return -1;
-
-  IntegerQueue* tmp = integerLiteral;
-  int data = tmp->data;
-  integerLiteral = integerLiteral->next;
-  free(tmp);
-
-  return data;
+        exit(EXIT_FAILURE);
+    }
 }

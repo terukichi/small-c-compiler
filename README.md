@@ -37,7 +37,8 @@
 ```
 
 > [!note]
-> Run in development mode.
+> How to run in development mode
 > ```bash
 > ./compile your-c-file.c --dev
 > ```
+> You can check the values with this option.

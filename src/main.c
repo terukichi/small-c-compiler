@@ -7,14 +7,6 @@
 #include "lexicalAnalysis.h"
 #include "syntaxAnalysis.h"
 
-TokenQueue* tokenId = NULL;
-VariableQueue* variableLiteral = NULL;
-CharQueue* charLiteral = NULL;
-StringQueue* stringLiteral = NULL;
-IntegerQueue* integerLiteral = NULL;
-
-bool dev = false;
-
 int main(int argc, char *argv[])
 {
   if (argc <= 1)
