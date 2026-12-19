@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include "main.h"
 #include "token.h"
 #include "getSource.h"
@@ -12,6 +13,8 @@ CharQueue* charLiteral = NULL;
 StringQueue* stringLiteral = NULL;
 IntegerQueue* integerLiteral = NULL;
 
+bool dev = false;
+
 int main(int argc, char *argv[])
 {
   if (argc <= 1)
@@ -21,6 +24,10 @@ int main(int argc, char *argv[])
     }
 
   char *filename = argv[1];
+  if (argc > 2)
+    {
+      if (strcmp(argv[2], "--dev") == 0) dev = true;
+    }
 
   char* buf = getSource(filename);
   /* printf("%s\n", buf); */

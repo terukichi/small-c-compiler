@@ -1,6 +1,7 @@
 #ifndef MAIN_H
 #define MAIN_H
 
+#include <stdbool.h>
 #include "token.h"
 #define MAXSIZE 131072
 
@@ -46,5 +47,7 @@ extern VariableQueue* variableLiteral;
 extern CharQueue* charLiteral;
 extern StringQueue* stringLiteral;
 extern IntegerQueue* integerLiteral;
+
+extern bool dev;
 
 #endif

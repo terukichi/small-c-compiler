@@ -380,6 +380,7 @@ void enqueueTokenQueue(Token id)
 
 void printTokenQueue(void)
 {
+  if (!dev) return;
   printf("--- token ------\n");
   TokenQueue* crnt = tokenId;
   while (crnt != NULL)
@@ -425,6 +426,7 @@ void enqueueVariableQueue(char* str, VariableQueue** head)
 
 void printVariableQueue(VariableQueue* queue)
 {
+  if (!dev) return;
   printf("--- variable ---\n");
   while (queue != NULL)
     {
@@ -468,6 +470,7 @@ void enqueueCharQueue(char* str, CharQueue** head)
 
 void printCharQueue(CharQueue* queue)
 {
+  if (!dev) return;
   printf("--- char -------\n");
   while (queue != NULL)
     {
@@ -511,6 +514,7 @@ void enqueueStringQueue(char* str, StringQueue** head)
 
 void printStringQueue(StringQueue* queue)
 {
+  if (!dev) return;
   printf("--- string -----\n");
   while (queue != NULL)
     {
@@ -554,6 +558,7 @@ void enqueueIntegerQueue(int data, IntegerQueue** head)
 
 void printIntegerQueue(IntegerQueue* queue)
 {
+  if (!dev) return;
   printf("--- integer ----\n");
   while (queue != NULL)
     {

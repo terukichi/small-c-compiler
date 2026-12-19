@@ -14,7 +14,7 @@ void syntaxAnalysis(void)
   if (tokenId == NULL) return;
   nextId = dequeueTokenQueue();
 
-  printf("----------------\n");
+  if (dev) printf("----------------\n");
   expression();
   printf("\n");
 }
