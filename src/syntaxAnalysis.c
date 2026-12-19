@@ -2,7 +2,6 @@
 
 #include <stdlib.h>
 #include "token.h"
-
 #include "syntaxAnalysis.h"
 
 Token id;
@@ -36,7 +35,7 @@ void expression_prime(void)     /* E'->+TE'|-TE'|none */
     }
 }
 
-void term(void)                 /* T->E|i */
+void term(void)                 /* T->FT' */
 {
   id = nextId;
   if (id == INTEGER_LITERAL)
@@ -57,4 +56,14 @@ void term(void)                 /* T->E|i */
 
         exit(EXIT_FAILURE);
     }
+}
+
+void term_prime(void)           /* *FT'|/FT|none */
+{
+
+}
+
+void factor(void)               /* (E)|i */
+{
+
 }

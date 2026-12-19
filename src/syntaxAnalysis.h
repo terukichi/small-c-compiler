@@ -7,5 +7,7 @@ void syntaxAnalysis(void);
 void expression(void);
 void expression_prime(void);
 void term(void);
+void term_prime(void);
+void factor(void);
 
 #endif
