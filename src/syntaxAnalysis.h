@@ -1,17 +1,14 @@
 #ifndef SYNTAXANALYSIS_H
 #define SYNTAXANALYSIS_H
 
-#include "main.h"
+#include "queue.h"
 
 void syntaxAnalysis(void);
+void syntaxError(void);
 void expression(void);
 void expression_prime(void);
 void term(void);
-
-Token dequeueTokenQueue(void);
-char* dequeueVariableQueue(void);
-char* dequeueCharQueue(void);
-char* dequeueStringQueue(void);
-int dequeueIntegerQueue(void);
+void term_prime(void);
+void factor(void);
 
 #endif
