@@ -5,6 +5,7 @@
 
 void syntaxAnalysis(void);
 void expression(void);
+void expression_prime(void);
 void term(void);
 
 Token dequeueTokenQueue(void);
