@@ -41,27 +41,27 @@ TempString getString(char *, int);
 TempInteger getInteger(char *, int);
 
 TokenQueue* createTokenQueue(Token);
-void pushTokenQueue(Token);
+void enqueueTokenQueue(Token);
 void printTokenQueue(void);
 void deleteTokenQueue(void);
 
 VariableQueue* createVariableQueue(char*);
-void pushVariableQueue(char*, VariableQueue **);
+void enqueueVariableQueue(char*, VariableQueue **);
 void printVariableQueue(VariableQueue *);
 void deleteVariableQueue(VariableQueue **);
 
 CharQueue* createCharQueue(char*);
-void pushCharQueue(char*, CharQueue **);
+void enqueueCharQueue(char*, CharQueue **);
 void printCharQueue(CharQueue *);
 void deleteCharQueue(CharQueue **);
 
 StringQueue* createStringQueue(char*);
-void pushStringQueue(char*, StringQueue **);
+void enqueueStringQueue(char*, StringQueue **);
 void printStringQueue(StringQueue *);
 void deleteStringQueue(StringQueue **);
 
 IntegerQueue* createIntegerQueue(int);
-void pushIntegerQueue(int, IntegerQueue **);
+void enqueueIntegerQueue(int, IntegerQueue **);
 void printIntegerQueue(IntegerQueue *);
 void deleteIntegerQueue(IntegerQueue **);
 
