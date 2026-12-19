@@ -11,7 +11,7 @@ Token nextId;
 void syntaxAnalysis(void)
 {
   if (tokenId == NULL) return;
-  nextId = popTokenQueue();
+  nextId = dequeueTokenQueue();
 
   printf("----------------\n");
   expression();
@@ -23,17 +23,17 @@ void expression(void)
   id = nextId;
   if (id == PLUS || id == MINUS)
     {
-      nextId = popTokenQueue();
+      nextId = dequeueTokenQueue();
       printf("%d\n", id);
     } else
     {
-      nextId = popTokenQueue();
+      nextId = dequeueTokenQueue();
       printf("%d\n", id);
       expression();
     }
 }
 
-Token popTokenQueue()
+Token dequeueTokenQueue()
 {
   TokenQueue* tmp = tokenId;
   Token id = tmp->id;
