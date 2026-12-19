@@ -1,8 +1,6 @@
 #include <stdio.h>
 
 #include <stdlib.h>
-
-#include "main.h"
 #include "token.h"
 #include "syntaxAnalysis.h"
 
@@ -14,9 +12,21 @@ void syntaxAnalysis(void)
   if (tokenId == NULL) return;
   nextId = dequeueTokenQueue();
 
-  printf("----------------\n");
+  if (dev) printf("----------------\n");
   expression();
   printf("\n");
+}
+
+void syntaxError(void)
+{
+  deleteTokenQueue();
+  deleteVariableQueue(&variableLiteral);
+  deleteCharQueue(&charLiteral);
+  deleteStringQueue(&stringLiteral);
+  deleteIntegerQueue(&integerLiteral);
+
+  perror("Syntax error.");
+  exit(EXIT_FAILURE);
 }
 
 void expression(void)           /* E->TE' */
@@ -31,57 +41,49 @@ void expression_prime(void)     /* E'->+TE'|-TE'|none */
   if (id == PLUS || id == MINUS)
     {
       nextId = dequeueTokenQueue();
-      printf("e%d ", id);
+      printf("e'%d ", id);
       term();
       expression_prime();
     }
 }
 
-void term(void)                 /* T->E|i */
+void term(void)                 /* T->FT' */
+{
+  factor();
+  term_prime();
+}
+
+void term_prime(void)           /* *FT'|/FT|none */
+{
+  id = nextId;
+  if (id == ASTERISK || id == SLASH)
+    {
+      nextId = dequeueTokenQueue();
+      printf("t'%d ", id);
+      factor();
+      term_prime();
+    }
+}
+
+void factor(void)               /* (E)|i */
 {
   id = nextId;
   if (id == INTEGER_LITERAL)
     {
-      if (integerLiteral == NULL)
-        {
-          exit(EXIT_SUCCESS);
-        }
+      if (integerLiteral == NULL) return;
       int data = integerLiteral->data;
-      printf("t%d(%d) ", id, data);
+      printf("f%d(%d) ", id, data);
       if (tokenId == NULL) return;
       nextId = dequeueTokenQueue();
       dequeueIntegerQueue();
+    } else if (id == PARENTHESES_BEGIN)
+    {
+      printf("f%d ",id);
+      nextId = dequeueTokenQueue();
+      expression();
+      if (id == PARENTHESES_END) printf("f%d ",id);
     } else
     {
-      //expression();
-      exit(EXIT_SUCCESS);
+      syntaxError();
     }
-}
-
-Token dequeueTokenQueue()
-{
-  if (tokenId == NULL)
-    {
-      exit(EXIT_SUCCESS);
-    }
-  TokenQueue* tmp = tokenId;
-  Token id = tmp->id;
-  tokenId = tokenId->next;
-  free(tmp);
-
-  return id;
-}
-
-int dequeueIntegerQueue()
-{
-  if (integerLiteral == NULL)
-    {
-      exit(EXIT_SUCCESS);
-    }
-  IntegerQueue* tmp = integerLiteral;
-  int data = tmp->data;
-  integerLiteral = integerLiteral->next;
-  free(tmp);
-
-  return data;
 }
