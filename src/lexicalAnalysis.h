@@ -1,9 +1,8 @@
 #ifndef LEXICALANALYSIS_H
 #define LEXICALANALYSIS_H
 
-#include <stdbool.h>
 #include "token.h"
-#include "main.h"
+#include "queue.h"
 
 typedef struct tempVariable
 {
@@ -39,30 +38,5 @@ TempVariable getVariable(char *, int);
 TempChar getChar(char *, int);
 TempString getString(char *, int);
 TempInteger getInteger(char *, int);
-
-TokenQueue* createTokenQueue(Token);
-void enqueueTokenQueue(Token);
-void printTokenQueue(void);
-void deleteTokenQueue(void);
-
-VariableQueue* createVariableQueue(char*);
-void enqueueVariableQueue(char*, VariableQueue **);
-void printVariableQueue(VariableQueue *);
-void deleteVariableQueue(VariableQueue **);
-
-CharQueue* createCharQueue(char*);
-void enqueueCharQueue(char*, CharQueue **);
-void printCharQueue(CharQueue *);
-void deleteCharQueue(CharQueue **);
-
-StringQueue* createStringQueue(char*);
-void enqueueStringQueue(char*, StringQueue **);
-void printStringQueue(StringQueue *);
-void deleteStringQueue(StringQueue **);
-
-IntegerQueue* createIntegerQueue(int);
-void enqueueIntegerQueue(int, IntegerQueue **);
-void printIntegerQueue(IntegerQueue *);
-void deleteIntegerQueue(IntegerQueue **);
 
 #endif
