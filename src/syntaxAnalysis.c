@@ -42,28 +42,19 @@ void term(void)                 /* T->E|i */
   id = nextId;
   if (id == INTEGER_LITERAL)
     {
-      if (integerLiteral == NULL)
-        {
-          exit(EXIT_SUCCESS);
-        }
+      if (integerLiteral == NULL) return;
       int data = integerLiteral->data;
       printf("t%d(%d) ", id, data);
       if (tokenId == NULL) return;
       nextId = dequeueTokenQueue();
       dequeueIntegerQueue();
-    } else
-    {
-      //expression();
-      exit(EXIT_SUCCESS);
-    }
+    } else expression();
 }
 
 Token dequeueTokenQueue()
 {
-  if (tokenId == NULL)
-    {
-      exit(EXIT_SUCCESS);
-    }
+  if (tokenId == NULL) return -1;
+
   TokenQueue* tmp = tokenId;
   Token id = tmp->id;
   tokenId = tokenId->next;
@@ -74,10 +65,8 @@ Token dequeueTokenQueue()
 
 int dequeueIntegerQueue()
 {
-  if (integerLiteral == NULL)
-    {
-      exit(EXIT_SUCCESS);
-    }
+  if (integerLiteral == NULL) return -1;
+
   IntegerQueue* tmp = integerLiteral;
   int data = tmp->data;
   integerLiteral = integerLiteral->next;
