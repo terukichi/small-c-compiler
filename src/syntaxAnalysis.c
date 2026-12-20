@@ -1,11 +1,10 @@
 #include <stdio.h>
-
 #include <stdlib.h>
-#include "token.h"
 #include "syntaxAnalysis.h"
 
-Token id;
 Token nextId;
+
+IntFormulaTree* intTree = NULL;
 
 void syntaxAnalysis(void)
 {
@@ -13,8 +12,14 @@ void syntaxAnalysis(void)
   nextId = dequeueTokenQueue();
 
   if (dev) printf("----------------\n");
-  expression();
+  intTree = expression();
   printf("\n");
+  if (dev)
+    {
+      printf("--- tree -------\n");
+      printIntFormulaTree(intTree);
+    }
+  //deleteIntFormulaTree();
 }
 
 void syntaxError(void)
@@ -29,61 +34,111 @@ void syntaxError(void)
   exit(EXIT_FAILURE);
 }
 
-void expression(void)           /* E->TE' */
+IntFormulaTree* expression(void)           /* E->TE' */
 {
-  term();
-  expression_prime();
+  IntFormulaTree *node = term();
+  return expression_prime(node);
 }
 
-void expression_prime(void)     /* E'->+TE'|-TE'|none */
+IntFormulaTree* expression_prime(IntFormulaTree *left)     /* E'->+TE'|-TE'|none */
 {
-  id = nextId;
+  Token id = nextId;
   if (id == PLUS || id == MINUS)
     {
       nextId = dequeueTokenQueue();
       printf("e'%d ", id);
-      term();
-      expression_prime();
+      IntFormulaTree *right = term();
+      if (left == NULL || right == NULL) return NULL;
+      IntFormulaTree *parent = createIntFormulaTree(id, 0);
+      if (parent == NULL) return NULL;
+      parent->left = left;
+      parent->right = right;
+      return expression_prime(parent);
     }
+  return left;
 }
 
-void term(void)                 /* T->FT' */
+IntFormulaTree* term(void)                 /* T->FT' */
 {
-  factor();
-  term_prime();
+  IntFormulaTree *node = factor();
+  return term_prime(node);
 }
 
-void term_prime(void)           /* *FT'|/FT|none */
+IntFormulaTree* term_prime(IntFormulaTree *left)           /* *FT'|/FT|none */
 {
-  id = nextId;
+  Token id = nextId;
   if (id == ASTERISK || id == SLASH)
     {
       nextId = dequeueTokenQueue();
       printf("t'%d ", id);
-      factor();
-      term_prime();
+      IntFormulaTree *right = factor();
+      if (left == NULL || right == NULL) return NULL;
+      IntFormulaTree *parent = createIntFormulaTree(id, 0);
+      if (parent == NULL) return NULL;
+      parent->left = left;
+      parent->right = right;
+      return term_prime(parent);
     }
+  return left;
 }
 
-void factor(void)               /* (E)|i */
+IntFormulaTree* factor(void)               /* (E)|i */
 {
-  id = nextId;
+  Token id = nextId;
   if (id == INTEGER_LITERAL)
     {
-      if (integerLiteral == NULL) return;
+      if (integerLiteral == NULL) return NULL;
       int data = integerLiteral->data;
       printf("f%d(%d) ", id, data);
-      if (tokenId == NULL) return;
       nextId = dequeueTokenQueue();
       dequeueIntegerQueue();
+      return createIntFormulaTree(id, data);
     } else if (id == PARENTHESES_BEGIN)
     {
       printf("f%d ",id);
       nextId = dequeueTokenQueue();
-      expression();
-      if (id == PARENTHESES_END) printf("f%d ",id);
-    } else
+      IntFormulaTree *node = expression();
+      if (nextId != PARENTHESES_END)
+        {
+          syntaxError();
+          return NULL;
+        }
+      printf("f%d ", nextId);
+      nextId = dequeueTokenQueue();
+      return node;
+    } else syntaxError();
+  return NULL;
+}
+
+IntFormulaTree* createIntFormulaTree(Token id, int data)
+{
+  IntFormulaTree* newNode=(IntFormulaTree*)calloc(1, sizeof(IntFormulaTree));
+  if (newNode == NULL) return NULL;
+  newNode->id = id;
+  newNode->data = data;
+  newNode->left = NULL;
+  newNode->right = NULL;
+  return newNode;
+}
+
+void printIntFormulaTree(IntFormulaTree *tree)
+{
+  if (tree == NULL) return;
+  printIntFormulaTree(tree->left);
+  if (tree->id == INTEGER_LITERAL)
+    printf("%d %d\n",tree->id, tree->data);
+  else
+    printf("%d\n",tree->id);
+  printIntFormulaTree(tree->right);
+}
+
+void deleteIntFormulaTree(void)
+{
+  while (intTree != NULL)
     {
-      syntaxError();
+      IntFormulaTree* tmp = intTree;
+      intTree = intTree->left;
+      intTree = intTree->right;
+      free(tmp);
     }
 }
