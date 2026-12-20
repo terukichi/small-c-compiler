@@ -22,6 +22,8 @@ IntFormulaTree* factor(void);
 
 IntFormulaTree* createIntFormulaTree(Token, int);
 void printIntFormulaTree(IntFormulaTree*);
-void deleteIntFormulaTree(void);
+void deleteIntFormulaTree(IntFormulaTree*);
+
+extern IntFormulaTree* intTree;
 
 #endif
