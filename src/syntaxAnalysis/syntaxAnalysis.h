@@ -17,4 +17,6 @@ IntFormulaTree* createIntFormulaTree(Token, int);
 void printIntFormulaTree(IntFormulaTree*);
 void deleteIntFormulaTree(IntFormulaTree*);
 
+extern Token nextId;
+
 #endif
