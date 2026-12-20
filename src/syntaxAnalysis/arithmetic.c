@@ -1,46 +1,15 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "token.h"
 #include "syntaxAnalysis.h"
+#include "arithmetic.h"
 
-Token nextId;
-
-IntFormulaTree* intTree = NULL;
-
-void syntaxAnalysis(void)
-{
-  if (tokenId == NULL) return;
-  nextId = dequeueTokenQueue();
-
-  if (dev) printf("----------------\n");
-  intTree = expression();
-  if (dev) printf("\n");
-  if (dev)
-    {
-      printf("--- tree -------\n");
-      printIntFormulaTree(intTree);
-    }
-}
-
-void syntaxError(void)
-{
-  deleteTokenQueue();
-  deleteVariableQueue(&variableLiteral);
-  deleteCharQueue(&charLiteral);
-  deleteStringQueue(&stringLiteral);
-  deleteIntegerQueue(&integerLiteral);
-  deleteIntFormulaTree(intTree);
-  perror("Syntax error.");
-  exit(EXIT_FAILURE);
-}
-
-IntFormulaTree* expression(void)           /* E->TE' */
+IntFormulaTree* expression(void) /* E->TE' */
 {
   IntFormulaTree *node = term();
   return expression_prime(node);
 }
 
-IntFormulaTree* expression_prime(IntFormulaTree *left)     /* E'->+TE'|-TE'|none */
+IntFormulaTree* expression_prime(IntFormulaTree *left) /* E'->+TE'|-TE'|none */
 {
   Token id = nextId;
   if (id == PLUS || id == MINUS)
@@ -58,13 +27,13 @@ IntFormulaTree* expression_prime(IntFormulaTree *left)     /* E'->+TE'|-TE'|none
   return left;
 }
 
-IntFormulaTree* term(void)                 /* T->FT' */
+IntFormulaTree* term(void)      /* T->FT' */
 {
   IntFormulaTree *node = factor();
   return term_prime(node);
 }
 
-IntFormulaTree* term_prime(IntFormulaTree *left)           /* *FT'|/FT|none */
+IntFormulaTree* term_prime(IntFormulaTree *left) /* FT'|/FT|none */
 {
   Token id = nextId;
   if (id == ASTERISK || id == SLASH)
@@ -82,7 +51,7 @@ IntFormulaTree* term_prime(IntFormulaTree *left)           /* *FT'|/FT|none */
   return left;
 }
 
-IntFormulaTree* factor(void)               /* (E)|i */
+IntFormulaTree* factor(void)    /* (E)|i */
 {
   Token id = nextId;
   if (id == INTEGER_LITERAL)

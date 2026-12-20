@@ -1,16 +1,9 @@
 #ifndef SYNTAXANALYSIS_H
 #define SYNTAXANALYSIS_H
 
-#include "token.h"
-#include "queue.h"
-
-typedef struct intFormulaTree
-{
-  Token id;
-  int data;
-  struct intFormulaTree *left;
-  struct intFormulaTree *right;
-} IntFormulaTree;
+#include "../global/token.h"
+#include "../global/queue.h"
+#include "../global/global.h"
 
 void syntaxAnalysis(void);
 void syntaxError(void);
@@ -24,6 +17,6 @@ IntFormulaTree* createIntFormulaTree(Token, int);
 void printIntFormulaTree(IntFormulaTree*);
 void deleteIntFormulaTree(IntFormulaTree*);
 
-extern IntFormulaTree* intTree;
+extern Token nextId;
 
 #endif
