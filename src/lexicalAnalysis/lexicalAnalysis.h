@@ -1,8 +1,8 @@
 #ifndef LEXICALANALYSIS_H
 #define LEXICALANALYSIS_H
 
-#include "token.h"
-#include "queue.h"
+#include "../global/token.h"
+#include "../global/queue.h"
 
 typedef struct tempVariable
 {
