@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "getSource.h"
-#include "queue.h"
+#include "../global/queue.h"
 
 char* getSource(char* filename)
 {

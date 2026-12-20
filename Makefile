@@ -1,11 +1,13 @@
 CSOURCES=src/main.c \
-		src/queue.c \
-		src/getSource.c \
-		src/lexicalAnalysis.c \
-		src/syntaxAnalysis.c \
-		src/intermediateLanguage.c
+		src/global/queue.c \
+		src/getSource/getSource.c \
+		src/lexicalAnalysis/lexicalAnalysis.c \
+		src/syntaxAnalysis/syntaxAnalysis.c \
+		src/intermediateLanguage/intermediateLanguage.c
 
 OBJS=$(CSOURCES:.c=.o)
+
+DEPS=$(OBJS:.o=.d)
 
 CC=gcc
 
@@ -13,16 +15,22 @@ CFLAGS=-Wall -Wextra
 
 TARGET=compile
 
+DEPFLAGS = -MMD -MP
 
 all: $(TARGET)
 
 $(TARGET): $(OBJS)
-	$(CC) $(CFLAGS) -O3 $(OBJS) -o $@
+	$(CC) $(OBJS) -o $@
+
 %.o: %.c
-	$(CC) $(CFLAGS) -O3 -c $< -o $@
+	$(CC) $(CFLAGS) $(DEPFLAGS) -O3 -c $< -o $@
+
+-include $(DEPS)
 
 check-syntax:
 	$(CC) $(CFLAGS) -pedantic -fsyntax-only $(CSOURCES)
 
 clean:
-	rm $(TARGET) src/*.o
+	rm -fv $(TARGET) $(OBJS) $(DEPS)
+
+.PHONY: all clean
