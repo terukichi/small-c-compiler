@@ -14,14 +14,12 @@ void syntaxAnalysis(void)
 
   if (dev) printf("----------------\n");
   intTree = expression();
-  printf("\n");
+  if (dev) printf("\n");
   if (dev)
     {
       printf("--- tree -------\n");
       printIntFormulaTree(intTree);
     }
-  deleteIntFormulaTree(intTree);
-  intTree = NULL;
 }
 
 void syntaxError(void)
@@ -31,7 +29,7 @@ void syntaxError(void)
   deleteCharQueue(&charLiteral);
   deleteStringQueue(&stringLiteral);
   deleteIntegerQueue(&integerLiteral);
-
+  deleteIntFormulaTree(intTree);
   perror("Syntax error.");
   exit(EXIT_FAILURE);
 }
@@ -48,7 +46,7 @@ IntFormulaTree* expression_prime(IntFormulaTree *left)     /* E'->+TE'|-TE'|none
   if (id == PLUS || id == MINUS)
     {
       nextId = dequeueTokenQueue();
-      printf("e'%d ", id);
+      if (dev) printf("e'%d ", id);
       IntFormulaTree *right = term();
       if (left == NULL || right == NULL) return NULL;
       IntFormulaTree *parent = createIntFormulaTree(id, 0);
@@ -72,7 +70,7 @@ IntFormulaTree* term_prime(IntFormulaTree *left)           /* *FT'|/FT|none */
   if (id == ASTERISK || id == SLASH)
     {
       nextId = dequeueTokenQueue();
-      printf("t'%d ", id);
+      if (dev) printf("t'%d ", id);
       IntFormulaTree *right = factor();
       if (left == NULL || right == NULL) return NULL;
       IntFormulaTree *parent = createIntFormulaTree(id, 0);
@@ -91,13 +89,13 @@ IntFormulaTree* factor(void)               /* (E)|i */
     {
       if (integerLiteral == NULL) return NULL;
       int data = integerLiteral->data;
-      printf("f%d(%d) ", id, data);
+      if (dev) printf("f%d(%d) ", id, data);
       nextId = dequeueTokenQueue();
       dequeueIntegerQueue();
       return createIntFormulaTree(id, data);
     } else if (id == PARENTHESES_BEGIN)
     {
-      printf("f%d ",id);
+      if (dev) printf("f%d ",id);
       nextId = dequeueTokenQueue();
       IntFormulaTree *node = expression();
       if (nextId != PARENTHESES_END)
@@ -105,7 +103,7 @@ IntFormulaTree* factor(void)               /* (E)|i */
           syntaxError();
           return NULL;
         }
-      printf("f%d ", nextId);
+      if (dev) printf("f%d ", nextId);
       nextId = dequeueTokenQueue();
       return node;
     } else syntaxError();

@@ -7,6 +7,7 @@
 #include "getSource.h"
 #include "lexicalAnalysis.h"
 #include "syntaxAnalysis.h"
+#include "intermediateLanguage.h"
 
 int main(int argc, char *argv[])
 {
@@ -18,12 +19,9 @@ int main(int argc, char *argv[])
 
   char *filename = argv[1];
   if (argc > 2)
-    {
-      if (strcmp(argv[2], "--dev") == 0) dev = true;
-    }
+    if (strcmp(argv[2], "--dev") == 0) dev = true;
 
   char* buf = getSource(filename);
-  /* printf("%s\n", buf); */
 
   lexicalAnalysis(buf);
   free(buf);
@@ -44,6 +42,11 @@ int main(int argc, char *argv[])
   deleteCharQueue(&charLiteral);
   deleteStringQueue(&stringLiteral);
   deleteIntegerQueue(&integerLiteral);
+
+
+  intermediateLanguage();
+
+  deleteIntFormulaTree(intTree);
 
   return 0;
 }
