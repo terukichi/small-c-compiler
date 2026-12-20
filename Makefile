@@ -3,6 +3,8 @@ CSOURCES=src/main.c \
 		src/getSource/getSource.c \
 		src/lexicalAnalysis/lexicalAnalysis.c \
 		src/syntaxAnalysis/syntaxAnalysis.c \
+		src/syntaxAnalysis/error.c \
+		src/syntaxAnalysis/arithmetic.c \
 		src/intermediateLanguage/intermediateLanguage.c
 
 OBJS=$(CSOURCES:.c=.o)

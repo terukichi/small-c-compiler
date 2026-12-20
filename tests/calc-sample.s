@@ -10,7 +10,7 @@ main:
     movq $2, %rax
     imul $3, %rax
     addq $1, %rax
-    subq $2, %rax
+    subq $4, %rax
     movl %eax, %esi
     leaq .LC0(%rip), %rdi
     movl $0, %eax
