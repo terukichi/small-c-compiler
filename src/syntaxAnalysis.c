@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include "token.h"
 #include "syntaxAnalysis.h"
 
 Token nextId;
@@ -19,7 +20,8 @@ void syntaxAnalysis(void)
       printf("--- tree -------\n");
       printIntFormulaTree(intTree);
     }
-  //deleteIntFormulaTree();
+  deleteIntFormulaTree(intTree);
+  intTree = NULL;
 }
 
 void syntaxError(void)
@@ -132,13 +134,10 @@ void printIntFormulaTree(IntFormulaTree *tree)
   printIntFormulaTree(tree->right);
 }
 
-void deleteIntFormulaTree(void)
+void deleteIntFormulaTree(IntFormulaTree *tree)
 {
-  while (intTree != NULL)
-    {
-      IntFormulaTree* tmp = intTree;
-      intTree = intTree->left;
-      intTree = intTree->right;
-      free(tmp);
-    }
+  if (tree == NULL) return;
+  deleteIntFormulaTree(tree->left);
+  deleteIntFormulaTree(tree->right);
+  free(tree);
 }
