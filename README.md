@@ -2,19 +2,11 @@
 
 <div align="left">
   <a href="https://img.shields.io/badges">
-    <img
-      alt="License"
-      src="https://img.shields.io/badge/License-license-color"
-      />
-    <img
-      alt="Language"
-      src="https://img.shields.io/badge/language-C-lightgray"
-      />
-    <img
-      alt="Stable"
-      src="https://img.shields.io/badge/stable-main-blue"
-      />
-  </a>
+    <img src="https://img.shields.io/badge/License-license-color"  alt="License" /></a>
+  <a href="https://img.shields.io/badges">
+    <img src="https://img.shields.io/badge/language-C-lightgray" alt="Language" /></a>
+  <a href="https://img.shields.io/badges">
+    <img src="https://img.shields.io/badge/stable-main-blue" alt="Stable" /></a>
 </div>
 
 > [!note]
