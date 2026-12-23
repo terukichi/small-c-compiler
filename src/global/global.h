@@ -46,6 +46,17 @@ typedef struct intFormulaTree
 } IntFormulaTree;
 
 
+typedef struct formula
+{
+  Token op;
+  int dst;
+  int left;
+  int right;
+  int data;
+  struct formula *next;
+} Formula;
+
+
 extern TokenQueue* tokenId;
 extern VariableQueue* variableLiteral;
 extern CharQueue* charLiteral;
@@ -53,6 +64,8 @@ extern StringQueue* stringLiteral;
 extern IntegerQueue* integerLiteral;
 
 extern IntFormulaTree* intTree;
+
+extern Formula *fm;
 
 extern bool dev;
 

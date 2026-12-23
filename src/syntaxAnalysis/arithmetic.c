@@ -64,7 +64,7 @@ IntFormulaTree* factor(void)    /* (E)|i */
       return createIntFormulaTree(id, data);
     } else if (id == PARENTHESES_BEGIN)
     {
-      if (dev) printf("f%d ",id);
+      if (dev) printf("f%d ", id);
       nextId = dequeueTokenQueue();
       IntFormulaTree *node = expression();
       if (nextId != PARENTHESES_END)
