@@ -4,6 +4,10 @@
 
 void intermediateLanguage(void)
 {
-  if (dev) printf("--- lang1 ------\n");
-  generateArithmetic(intTree);
+  if (dev) printf("--- dst --------\n");
+  int last = generateArithmetic(intTree);
+  if (dev) printf("%d\n", last);
+
+  printFormula();
+  deleteFormula();
 }
