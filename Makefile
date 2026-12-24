@@ -16,7 +16,7 @@ CC=gcc
 
 CFLAGS=-Wall -Wextra
 
-TARGET=compile
+TARGET=bin/compile
 
 DEPFLAGS = -MMD -MP
 
