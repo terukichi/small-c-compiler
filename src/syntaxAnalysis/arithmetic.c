@@ -33,7 +33,7 @@ IntFormulaTree* term(void)      /* T->FT' */
   return term_prime(node);
 }
 
-IntFormulaTree* term_prime(IntFormulaTree *left) /* FT'|/FT|none */
+IntFormulaTree* term_prime(IntFormulaTree *left) /* T'->*FT'|/FT|none */
 {
   Token id = nextId;
   if (id == ASTERISK || id == SLASH)
@@ -51,7 +51,7 @@ IntFormulaTree* term_prime(IntFormulaTree *left) /* FT'|/FT|none */
   return left;
 }
 
-IntFormulaTree* factor(void)    /* (E)|i */
+IntFormulaTree* factor(void)    /* F->(E)|i */
 {
   Token id = nextId;
   if (id == INTEGER_LITERAL)
