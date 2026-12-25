@@ -2,7 +2,6 @@
 #include <stdlib.h>
 #include "generateArithmetic.h"
 
-Token inst = -1;
 Formula *fm = NULL;
 int cnt = 0;
 
@@ -31,8 +30,9 @@ int generateArithmetic(IntFormulaTree *tree)
       left = generateArithmetic(tree->left);
       right = generateArithmetic(tree->right);
       return addFormula(tree->id, left, right, 0);
+    default:
+      return -1;
     }
-  return -1;
 }
 
 Formula* createFormula(Token op, int left, int right, int data)
@@ -79,7 +79,6 @@ void printFormula(void)
       else printf(" %d\n", crnt->data);
       crnt = crnt->next;
     }
-  printf("\n");
 }
 
 void deleteFormula(void)
