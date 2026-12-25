@@ -1,4 +1,4 @@
-# ISSUE #4
+# ISSUE [#4](https://github.com/terukichi/small-c-compiler/issues/4)
 
 
 ## POLICY
@@ -32,7 +32,7 @@
   t0 = t0 - t1
   ```
 
-- calc2.txt
+- tests/calc2.txt
 
   ```
   t0 =  8
