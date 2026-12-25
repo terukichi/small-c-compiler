@@ -9,8 +9,11 @@
     <img src="https://img.shields.io/badge/stable-main-blue" alt="Stable" /></a>
 </div>
 
-> [!note]
+> [!warning]
 > **In development...**
+
+<details>
+  <summary>In preparation</summary>
 
 ## Installation
 
@@ -34,3 +37,6 @@
 > ./compile your-c-file.c --dev
 > ```
 > You can check the values with this option.
+
+
+</details>
