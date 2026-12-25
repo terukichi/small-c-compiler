@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include "generateArithmetic.h"
+#include "lifetime.h"
 #include "intermediateLanguage.h"
 
 void intermediateLanguage(void)
