@@ -6,17 +6,17 @@
 
 ### GRAMMAR
 ```math
-G = <\{E, E', T, T', F\}, \{+, -, *, /, (, ), i\}, P, E>
+G = <\{E, E\prime, T, T\prime, F\}, \{+, -, *, /, (, ), i\}, P, E>
 ```
 
 ### PRODUCTION RULES
 ```math
 \begin{align}
 P = \{
-&E \rightarrow TE',\
-&E' \rightarrow +TE'|-TE'|\varepsilon,\
-&T \rightarrow FT',\
-&T' \rightarrow *FT'|/FT'|\varepsilon,\
+&E \rightarrow TE\prime,\
+&E\prime \rightarrow +TE\prime|-TE\prime|\varepsilon,\
+&T \rightarrow FT\prime,\
+&T\prime \rightarrow *FT\prime|/FT\prime|\varepsilon,\
 &F \rightarrow (E)|i
 \ \}
 \end{align}
