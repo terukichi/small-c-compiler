@@ -9,6 +9,13 @@ void intermediateLanguage(void)
   int last = generateArithmetic(intTree);
   if (dev) printf("%d\n", last);
 
+  if (dev)
+    {
+      printf("--- lifetime ---\n");
+      for (int i=0;i<last;i++)
+        printf("%d\n", lifetime(i));
+    }
+
   printFormula();
   deleteFormula();
 }
