@@ -3,4 +3,6 @@
 
 #include "../global/global.h"
 
+int lifetime(int target);
+
 #endif
