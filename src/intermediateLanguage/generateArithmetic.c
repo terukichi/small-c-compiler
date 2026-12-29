@@ -65,7 +65,7 @@ int addFormula(Token op, int left, int right, int data)
 void printFormula(void)
 {
   if (!dev) return;
-  printf("--- lang1 ------\n");
+  printf("--- lang -------\n");
   Formula* crnt = fm;
   while (crnt != NULL)
     {
