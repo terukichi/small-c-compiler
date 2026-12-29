@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include "../global/global.h"
 #include "lifetime.h"
 
 int lifetime(int target)

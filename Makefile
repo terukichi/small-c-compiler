@@ -7,7 +7,8 @@ CSOURCES=src/main.c \
 		src/syntaxAnalysis/arithmetic.c \
 		src/intermediateLanguage/intermediateLanguage.c \
 		src/intermediateLanguage/generateArithmetic.c \
-		src/intermediateLanguage/lifetime.c
+		src/intermediateLanguage/lifetime.c \
+		src/intermediateLanguage/optimization.c
 
 OBJS=$(CSOURCES:.c=.o)
 
