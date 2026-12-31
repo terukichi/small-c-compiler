@@ -21,9 +21,8 @@ void calcNewDst(Formula *f, int *lt, bool *isEmpty,int last)
 {
   Formula *crnt = f;
   int dst;
-  /* int left; */
-  /* int right; */
   int cnt = 0;
+
   if (dev)
     {
       printf("--- empty ------\n");
@@ -34,14 +33,12 @@ void calcNewDst(Formula *f, int *lt, bool *isEmpty,int last)
   while (crnt != NULL)
     {
       dst = crnt->dst;
-      /* left = crnt->left; */
-      /* right = crnt->right; */
 
       /* end of life */
       for (int i=0;i<=last;i++)
         {
           if (cnt >= lt[i]) isEmpty[i] = true;
-          if (dev) printf("%3d",isEmpty[i]);
+          if (dev) printf("%3d", isEmpty[i]);
         }
 
       /* update dst */

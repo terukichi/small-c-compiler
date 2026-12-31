@@ -2,12 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdbool.h>
-#include "global/token.h"
-#include "global/queue.h"
-#include "getSource/getSource.h"
-#include "lexicalAnalysis/lexicalAnalysis.h"
-#include "syntaxAnalysis/syntaxAnalysis.h"
-#include "intermediateLanguage/intermediateLanguage.h"
+#include "main.h"
 
 int main(int argc, char *argv[])
 {
@@ -47,6 +42,13 @@ int main(int argc, char *argv[])
   intermediateLanguage();
 
   deleteIntFormulaTree(intTree);
+
+
+  printFormula();
+  deleteFormula();
+
+
+  assembly(filename);
 
   return 0;
 }
