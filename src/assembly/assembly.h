@@ -1,6 +1,6 @@
 #ifndef ASSEMBLY_H
 #define ASSEMBLY_H
 
-void assembly(void);
+void assembly(char*);
 
 #endif
