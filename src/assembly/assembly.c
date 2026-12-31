@@ -29,7 +29,21 @@ void assembly(char *filename)
       exit(EXIT_FAILURE);
     }
 
-  fprintf(fp, "test\n");
+  fprintf(fp, "    .section .rodata\n");
+  fprintf(fp, ".LC0:\n");
+  //fprintf(fp, "    .string \"%%d\\n\"\n");
+  fprintf(fp, "    .text\n");
+  fprintf(fp, "    .global main\n");
+  fprintf(fp, "    .type main, @function\n");
+  fprintf(fp, "main:\n");
+  fprintf(fp, "    pushq %%rbp\n");
+  fprintf(fp, "    movq %%rsp, %%rbp\n");
+
+  fprintf(fp, "    movl $0, %%eax\n");
+  fprintf(fp, "    popq %%rbp\n");
+  fprintf(fp, "    ret\n");
+  fprintf(fp, "\n");
+  fprintf(fp, "    .section .note.GNU-stack,\"\",@progbits\n");
 
   fclose(fp);
 }
