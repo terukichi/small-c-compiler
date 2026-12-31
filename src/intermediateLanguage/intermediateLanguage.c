@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "generateArithmetic.h"
+
 #include "lifetime.h"
 #include "optimization.h"
 #include "intermediateLanguage.h"
@@ -21,7 +21,4 @@ void intermediateLanguage(void)
     }
 
   optimization(last);
-
-  printFormula();
-  deleteFormula();
 }
