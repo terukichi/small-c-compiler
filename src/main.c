@@ -53,5 +53,7 @@ int main(int argc, char *argv[])
   printFormula();
   deleteFormula();
 
+  assembly(filename);
+
   return 0;
 }
