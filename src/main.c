@@ -8,6 +8,7 @@
 #include "lexicalAnalysis/lexicalAnalysis.h"
 #include "syntaxAnalysis/syntaxAnalysis.h"
 #include "intermediateLanguage/intermediateLanguage.h"
+#include "assembly/assembly.h"
 
 int main(int argc, char *argv[])
 {
@@ -47,6 +48,9 @@ int main(int argc, char *argv[])
   intermediateLanguage();
 
   deleteIntFormulaTree(intTree);
+
+  printFormula();
+  deleteFormula();
 
   return 0;
 }
