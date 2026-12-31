@@ -49,6 +49,7 @@ int main(int argc, char *argv[])
 
   deleteIntFormulaTree(intTree);
 
+
   printFormula();
   deleteFormula();
 
